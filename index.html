@@ -161,12 +161,25 @@
 <script>
   const grid = document.getElementById("linkGrid");
 
-  /* SEARCH FUNCTION */
+  /* SEARCH FUNCTION WITH URL DETECTION */
   function doSearch() {
     const query = document.getElementById("searchInput").value.trim();
     if (!query) return;
-    const url = "https://www.google.com/search?q=" + encodeURIComponent(query);
-    window.open(url, "_blank");
+
+    const domainEndings = [".com", ".org", ".net", ".io", ".dev", ".gg", ".co", ".edu"];
+
+    const isURL = domainEndings.some(end => query.toLowerCase().includes(end));
+
+    if (isURL) {
+      let url = query;
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+      }
+      window.open(url, "_blank");
+    } else {
+      const searchURL = "https://www.google.com/search?q=" + encodeURIComponent(query);
+      window.open(searchURL, "_blank");
+    }
   }
 
   /* PRESS ENTER TO SEARCH */
